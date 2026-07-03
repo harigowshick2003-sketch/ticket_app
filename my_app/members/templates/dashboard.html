@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/ticket.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Global App Navigation Header -->
+    <header class="ticket-wrapper" style="margin-bottom: 24px;">
+        <nav class="ticket-header" style="padding: 16px 32px;">
+            <div class="operator-meta">
+                <h2><i class="fa-solid fa-plane-departure"></i> TravelEase</h2>
+            </div>
+            <div class="badge-group">
+                <a href="{% url 'dashboard' %}" class="badge badge-pnr" style="text-decoration: none; color: white;">Home</a>
+                <a href="{% url 'my_tickets' %}" class="badge badge-pnr" style="text-decoration: none; color: white;">My Tickets</a>
+                <a href="{% url 'profile' %}" class="badge badge-pnr" style="text-decoration: none; color: white;">Profile</a>
+                <a href="{% url 'logout' %}" class="badge badge-type" style="text-decoration: none;">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Identity Segment -->
+    <section class="success-banner" style="text-align: left; margin-bottom: 32px; padding: 0 8px;">
+        <h1 style="font-size: 2.2rem; color: var(--secondary);">Welcome, {{ request.user.username }}</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 4px;">Search & Book Trains, Buses, and Flights Across India</p>
+    </section>
+
+    <!-- Primary Search & Filter Control Panel Card -->
+    <main class="ticket-wrapper">
+        <header class="ticket-header">
+            <div class="operator-meta">
+                <h2>Plan Your Next Journey</h2>
+                <p>Select your transport preference and destinations</p>
+            </div>
+        </header>
+
+        <form action="{% url 'book_ticket' %}" method="GET" style="padding: 32px;">
+            <!-- Custom Radio Selection Group -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <label class="amenity-pill" style="cursor: pointer; justify-content: center; padding: 12px; font-weight: 600;">
+                    <input type="radio" name="transport_type" value="Train" checked style="margin-right: 8px; accent-color: var(--primary);">
+                    <i class="fa-solid fa-train"></i> Train
+                </label>
+                <label class="amenity-pill" style="cursor: pointer; justify-content: center; padding: 12px; font-weight: 600;">
+                    <input type="radio" name="transport_type" value="Bus" style="margin-right: 8px; accent-color: var(--primary);">
+                    <i class="fa-solid fa-bus"></i> Bus
+                </label>
+                <label class="amenity-pill" style="cursor: pointer; justify-content: center; padding: 12px; font-weight: 600;">
+                    <input type="radio" name="transport_type" value="Flight" style="margin-right: 8px; accent-color: var(--primary);">
+                    <i class="fa-solid fa-plane"></i> Flight
+                </label>
+            </div>
+
+            <!-- Inputs / Select Selectors Row -->
+            <div class="info-segment" style="padding: 0; border: none; margin-bottom: 24px;">
+                <div class="info-block">
+                    <h4>From</h4>
+                    <select name="source" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--text-main);">
+                        <option value="">Select Origin Station</option>
+                        <option>Chennai</option>
+                        <option>Bangalore</option>
+                        <option>Hyderabad</option>
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                        <option>Kolkata</option>
+                        <option>Goa</option>
+                    </select>
+                </div>
+                <div class="info-block">
+                    <h4>To</h4>
+                    <select name="destination" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--text-main);">
+                        <option value="">Select Destination</option>
+                        <option>Chennai</option>
+                        <option>Bangalore</option>
+                        <option>Hyderabad</option>
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                        <option>Kolkata</option>
+                        <option>Goa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="info-segment" style="padding: 0; border: none; margin-bottom: 32px;">
+                <div class="info-block">
+                    <h4>Travel Date</h4>
+                    <input type="date" name="date" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--text-main);">
+                </div>
+                <div class="info-block">
+                    <h4>Passengers</h4>
+                    <select name="passengers" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--text-main);">
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-action btn-primary-action" type="submit">
+                <i class="fa fa-search"></i> Search Available Tickets
+            </button>
+        </form>
+    </main>
+
+    <!-- Popular Destinations Shortcuts Section -->
+    <section class="addon-box" style="margin-bottom: 32px; padding: 0 8px;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 16px;">Popular Destinations</h3>
+        <div class="amenity-pills">
+            <a href="{% url 'book_ticket' %}?destination=Chennai" class="amenity-pill" style="text-decoration: none; padding: 12px 20px;"><i class="fa-solid fa-city"></i> Chennai</a>
+            <a href="{% url 'book_ticket' %}?destination=Bangalore" class="amenity-pill" style="text-decoration: none; padding: 12px 20px;"><i class="fa-solid fa-city"></i> Bangalore</a>
+            <a href="{% url 'book_ticket' %}?destination=Goa" class="amenity-pill" style="text-decoration: none; padding: 12px 20px;"><i class="fa-solid fa-umbrella-beach"></i> Goa</a>
+            <a href="{% url 'book_ticket' %}?destination=Delhi" class="amenity-pill" style="text-decoration: none; padding: 12px 20px;"><i class="fa-solid fa-landmark"></i> Delhi</a>
+        </div>
+    </section>
+
+    <!-- Recent Bookings Operational Flow Block -->
+    <section class="addon-box" style="margin-bottom: 40px; padding: 0 8px;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 16px;">Recent Bookings</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            {% if recent_bookings %}
+                {% for booking in recent_bookings %}
+                <div class="amenity-pill" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border-radius: var(--radius-md); width: 100%;">
+                    <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; color: var(--secondary); font-size: 1.05rem;">{{ booking.transport.name }}</span>
+                        <span class="seat-pill" style="padding: 2px 10px; font-size: 0.8rem;">{{ booking.status }}</span>
+                    </div>
+                    <p style="font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin: 2px 0;">
+                        {{ booking.transport.source }} <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem; color: var(--primary);"></i> {{ booking.transport.destination }}
+                    </p>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i class="fa-regular fa-calendar"></i> {{ booking.booking_date }}</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="amenity-pill" style="padding: 20px; color: var(--text-muted); width: 100%;">
+                    <i class="fa-solid fa-folder-open"></i> No recent active bookings found.
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Easy Book Quick Selection Listing -->
+    <section class="addon-box" style="margin-bottom: 48px; padding: 0 8px;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 20px;">Available Routes & Instant Booking</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            {% for transport in transports %}
+            <div class="ticket-wrapper" style="margin: 0; display: flex; flex-direction: column; background: var(--card-bg);">
+                <div style="position: relative; width: 100%; height: 160px; overflow: hidden; background: #e2e8f0;">
+                    {% if transport.image %}
+                    <img src="{{ transport.image.url }}" alt="{{ transport.name }}" style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                    {% else %}
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); color: var(--primary);">
+                        <i class="fa-solid fa-plane-departure" style="font-size: 3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <span class="badge badge-type" style="position: absolute; top: 12px; left: 12px; box-shadow: var(--shadow);">
+                        {% if transport.transport_type == "Train" %}🚆 Train
+                        {% elif transport.transport_type == "Bus" %}🚌 Bus
+                        {% else %}✈ Flight{% endif %}
+                    </span>
+                </div>
+
+                <div style="padding: 24px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                    <div>
+                        <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px;">{{ transport.name }}</h4>
+                        
+                        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; color: var(--text-main); margin-bottom: 8px;">
+                            <span>{{ transport.source }}</span>
+                            <i class="fa-solid fa-arrow-right" style="color: var(--primary); font-size: 0.85rem;"></i>
+                            <span>{{ transport.destination }}</span>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">
+                            <i class="fa-regular fa-clock"></i> Timings: {{ transport.departure_time }} - {{ transport.arrival_time }}
+                        </p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">
+                            Class: <strong>{{ transport.travel_class }}</strong> | Seats Left: <strong style="color: var(--primary);">{{ transport.available_seats }}</strong>
+                        </p>
+                        <p style="font-size: 0.85rem; color: #EAB308;">
+                            ★ <strong>{{ transport.rating }}</strong> Rating
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">₹{{ transport.price }}</span>
+                        <a href="{% url 'seat_selection' transport.id %}" style="text-decoration: none;">
+                            <button class="btn-action btn-primary-action" type="button" style="padding: 8px 16px; font-size: 0.85rem; border-radius: var(--radius-md);">
+                                Book Now
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="amenity-pill" style="padding: 24px; color: var(--text-muted); grid-column: 1 / -1; justify-content: center;">
+                <i class="fa-solid fa-triangle-exclamation"></i> No services or transit routes currently operational.
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Verified Shared Identity Footer Block -->
+    <footer>
+        <p>Powered by <strong>TravelEase</strong></p>
+        <p class="footer-tagline">Safe • Fast • Reliable &copy; 2026 TravelEase</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

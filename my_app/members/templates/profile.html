@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Payment</title>
+
+
+
+<link rel="stylesheet"
+href="{% static 'css/payment.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+✈ TravelEase
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="payment-card">
+
+<h1>
+
+Payment
+
+</h1>
+
+<hr>
+
+<h2>
+
+{{ transport.name }}
+
+</h2>
+
+<p>
+
+{{ transport.source }}
+
+→
+
+{{ transport.destination }}
+
+</p>
+
+<p>
+
+Passenger :
+
+<strong>
+
+{{ name }}
+
+</strong>
+
+</p>
+
+<p>
+
+Age :
+
+{{ age }}
+
+</p>
+
+<p>
+
+Gender :
+
+{{ gender }}
+
+</p>
+
+<p>
+
+Phone :
+
+{{ phone }}
+
+</p>
+
+<p>
+
+Email :
+
+{{ email }}
+
+</p>
+
+<hr>
+
+<h3>
+
+Payment Method
+
+</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="hidden"
+name="name"
+value="{{ name }}">
+
+<input
+type="hidden"
+name="age"
+value="{{ age }}">
+
+<input
+type="hidden"
+name="gender"
+value="{{ gender }}">
+
+<input
+type="hidden"
+name="phone"
+value="{{ phone }}">
+
+<input
+type="hidden"
+name="email"
+value="{{ email }}">
+
+{% for id in seat_ids %}
+
+<input
+type="hidden"
+name="seat_ids"
+value="{{ id }}">
+
+{% endfor %}
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="UPI"
+checked>
+
+UPI
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Credit Card">
+
+Credit Card
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Debit Card">
+
+Debit Card
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Net Banking">
+
+Net Banking
+
+</label>
+
+<button>
+
+Pay ₹{{ transport.price }}
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

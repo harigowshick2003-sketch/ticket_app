@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available Tickets</title>
+
+
+
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Available Tickets</h1>
+
+{% if transports %}
+
+{% for transport in transports %}
+
+<div class="ticket-card">
+
+<div class="image">
+
+{% if transport.image %}
+    <img src="{{ transport.image.url }}" alt="{{ transport.name }}">
+{% else %}
+    <img src="{% static 'images/default_transport.jpg' %}" alt="No Image">
+{% endif %}
+</div>
+
+<div class="details">
+
+<h2>{{ transport.name }}</h2>
+
+<p>{{ transport.operator }}</p>
+
+<p>
+<strong>{{ transport.source }}</strong>
+<i class="fa-solid fa-arrow-right"></i>
+<strong>{{ transport.destination }}</strong>
+</p>
+
+<p>
+
+<i class="fa-regular fa-clock"></i>
+
+{{ transport.departure_time }}
+
+-
+
+{{ transport.arrival_time }}
+
+|
+
+{{ transport.duration }}
+
+</p>
+
+<p>
+
+{{ transport.travel_class }}
+
+</p>
+
+<p>
+
+⭐ {{ transport.rating }}
+
+</p>
+
+</div>
+
+<div class="price">
+
+<h2>₹{{ transport.price }}</h2>
+
+<p>
+
+Seats Left
+
+{{ transport.available_seats }}
+
+</p>
+
+<a href="{% url 'seat_selection' transport.id %}">
+
+<button>
+
+Select Seats
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<h2>No Transport Found</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

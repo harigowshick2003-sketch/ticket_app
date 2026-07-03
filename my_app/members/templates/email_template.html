@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    padding:30px;
+}
+
+.container{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.1);
+}
+
+.header{
+    background:#1f6dff;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.content{
+    padding:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    color:#666;
+    background:#fafafa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>TravelEase</h1>
+
+<h3>Booking Confirmed</h3>
+
+</div>
+
+<div class="content">
+
+<p>
+
+Hello <b>{{ passenger.name }}</b>,
+
+</p>
+
+<p>
+
+Your ticket has been booked successfully.
+
+</p>
+
+<table>
+
+<tr>
+<td><b>Booking ID</b></td>
+<td>{{ booking.booking_id }}</td>
+</tr>
+
+<tr>
+<td><b>Transport</b></td>
+<td>{{ transport.name }}</td>
+</tr>
+
+<tr>
+<td><b>Route</b></td>
+<td>{{ transport.source }} → {{ transport.destination }}</td>
+</tr>
+
+<tr>
+<td><b>Date</b></td>
+<td>{{ transport.travel_date }}</td>
+</tr>
+
+<tr>
+<td><b>Departure</b></td>
+<td>{{ transport.departure_time }}</td>
+</tr>
+
+<tr>
+<td><b>Arrival</b></td>
+<td>{{ transport.arrival_time }}</td>
+</tr>
+
+<tr>
+<td><b>Seats</b></td>
+<td>{{ seat_numbers }}</td>
+</tr>
+
+<tr>
+<td><b>Total Paid</b></td>
+<td>₹{{ payment.amount }}</td>
+</tr>
+
+</table>
+
+<br>
+
+<p>
+
+Please find your QR Code attached.
+
+</p>
+
+</div>
+
+<div class="footer">
+
+Thank you for choosing TravelEase ❤️
+
+</div>
+
+</div>
+
+</body>
+</html>

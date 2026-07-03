@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Available Tickets</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#1c1c1c;
+color:white;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:40px 0;
+}
+
+.heading{
+margin-bottom:30px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:30px;
+}
+
+.card{
+background:#292929;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.content{
+padding:20px;
+}
+
+.type{
+color:#ff4b2b;
+font-size:18px;
+margin-bottom:10px;
+}
+
+.route{
+font-size:20px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.time{
+display:flex;
+justify-content:space-between;
+margin:15px 0;
+}
+
+.info{
+margin-top:15px;
+line-height:35px;
+}
+
+.price{
+font-size:25px;
+font-weight:bold;
+color:#00ff95;
+}
+
+.book-btn{
+margin-top:20px;
+width:100%;
+padding:15px;
+border:none;
+background:#ff4b2b;
+color:white;
+border-radius:15px;
+font-size:17px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1 class="heading">
+Available Tickets
+</h1>
+
+<div class="cards">
+
+<!-- Train Card -->
+<div class="card">
+
+<img src="{% static 'images/train.jpg' %}">
+
+<div class="content">
+
+<div class="type">
+🚆 Train
+</div>
+
+<div class="route">
+Chennai → Bangalore
+</div>
+
+<div class="time">
+<span>06:00 AM</span>
+<span>12:30 PM</span>
+</div>
+
+<div class="info">
+
+Duration : 6h 30m<br>
+
+Available Seats : 45<br>
+
+Available Slots : Sleeper, AC 2 Tier<br>
+
+<div class="price">
+₹1250
+</div>
+
+<button class="book-btn">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bus Card -->
+
+<div class="card">
+
+<img src="{% static 'images/bus.jpg' %}">
+
+<div class="content">
+
+<div class="type">
+🚌 Bus
+</div>
+
+<div class="route">
+Chennai → Bangalore
+</div>
+
+<div class="time">
+<span>09:00 PM</span>
+<span>05:30 AM</span>
+</div>
+
+<div class="info">
+
+Duration : 8h 30m<br>
+
+Available Seats : 18<br>
+
+Available Slots : Sleeper, Semi Sleeper<br>
+
+<div class="price">
+₹950
+</div>
+
+<button class="book-btn">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Flight Card -->
+
+<div class="card">
+
+<img src="{% static 'images/flight.jpg' %}">
+
+<div class="content">
+
+<div class="type">
+✈ Flight
+</div>
+
+<div class="route">
+Chennai → Bangalore
+</div>
+
+<div class="time">
+<span>08:45 AM</span>
+<span>10:20 AM</span>
+</div>
+
+<div class="info">
+
+Duration : 1h 35m<br>
+
+Available Seats : 67<br>
+
+Available Slots : Economy, Business<br>
+
+<div class="price">
+₹4200
+</div>
+
+<button class="book-btn">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment</title>
+
+
+
+<link rel="stylesheet" href="{% static 'css/payment.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<i class="fa-solid fa-plane-departure"></i>
+
+TravelEase
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="payment-card">
+
+<h1>Payment Summary</h1>
+
+<hr>
+
+<h2>{{ transport.name }}</h2>
+
+<p>
+<strong>{{ transport.source }}</strong>
+<i class="fa-solid fa-arrow-right"></i>
+<strong>{{ transport.destination }}</strong>
+</p>
+
+<p><strong>Passenger :</strong> {{ name }}</p>
+<p><strong>Age :</strong> {{ age }}</p>
+<p><strong>Gender :</strong> {{ gender }}</p>
+<p><strong>Phone :</strong> {{ phone }}</p>
+<p><strong>Email :</strong> {{ email }}</p>
+
+<hr>
+
+<h3>Selected Seats</h3>
+
+<div class="seat-box">
+
+{% for id in seat_ids %}
+
+<span class="seat">
+Seat {{ forloop.counter }}
+</span>
+
+<input
+type="hidden"
+form="paymentForm"
+name="seat_ids"
+value="{{ id }}">
+
+{% endfor %}
+
+</div>
+
+<hr>
+
+<p>
+
+Seat Price :
+
+<strong>
+
+₹{{ transport.price }}
+
+</strong>
+
+</p>
+
+<p>
+
+Seats Selected :
+
+<strong id="seatCount">
+
+{{ seat_ids|length }}
+
+</strong>
+
+</p>
+
+<h2>
+
+Total Amount :
+
+₹<span id="totalAmount"></span>
+
+</h2>
+
+<hr>
+
+<h3>Choose Payment Method</h3>
+<div class="upi-payment">
+
+    <h3>Scan & Pay</h3>
+
+    <img
+        src="data:image/png;base64,{{ qr_code }}"
+        class="upi-qr"
+    >
+
+    <h4>UPI ID</h4>
+
+    <p>{{ upi_id }}</p>
+
+    <div class="upi-apps">
+
+        <img src="{% static 'images/gpay.png' %}" width="60">
+
+        <img src="{% static 'images/phonepe.png' %}" width="60">
+
+        <img src="{% static 'images/paytm.png' %}" width="60">
+
+        <img src="{% static 'images/bhim.png' %}" width="60">
+
+    </div>
+
+</div>
+
+<form
+id="paymentForm"
+method="POST"
+action="{% url 'ticket_confirmation' transport.id %}">
+
+{% csrf_token %}
+
+<input type="hidden" name="name" value="{{ name }}">
+<input type="hidden" name="age" value="{{ age }}">
+<input type="hidden" name="gender" value="{{ gender }}">
+<input type="hidden" name="phone" value="{{ phone }}">
+<input type="hidden" name="email" value="{{ email }}">
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="UPI"
+checked>
+
+UPI
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Credit Card">
+
+Credit Card
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Debit Card">
+
+Debit Card
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="payment_method"
+value="Net Banking">
+
+Net Banking
+
+</label>
+
+<label>
+
+Transaction ID
+
+</label>
+
+<input
+type="text"
+name="transaction_id"
+placeholder="Enter UPI Transaction ID"
+required>
+
+<br><br>
+
+<button type="submit">
+
+<i class="fa-solid fa-lock"></i>
+
+Pay Securely
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const seatPrice = parseFloat("{{ transport.price }}");
+const seatCount = parseInt("{{ seat_ids|length }}");
+
+document.getElementById("totalAmount").innerHTML =
+(seatPrice * seatCount).toFixed(2);
+
+console.log("Seat Count :", seatCount);
+console.log("Seat Price :", seatPrice);
+
+</script>
+
+</body>
+
+</html>

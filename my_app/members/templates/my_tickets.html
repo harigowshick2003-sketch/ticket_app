@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets — TravelEase</title>
+    <link rel="stylesheet" href="{% static 'css/ticket.css' %}">
+    <link rel="stylesheet" href="{% static 'css/my_tickets.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Shared Unified Navigation Header Component -->
+    <header class="ticket-wrapper" style="margin-bottom: 24px;">
+        <nav class="ticket-header" style="padding: 16px 32px;">
+            <div class="operator-meta">
+                <h2><i class="fa-solid fa-plane-departure"></i> TravelEase</h2>
+            </div>
+            <div class="badge-group">
+                <a href="{% url 'dashboard' %}" class="badge badge-type" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Title Header Banner Area -->
+    <section class="success-banner" style="text-align: left; margin-bottom: 32px; padding: 0 8px;">
+        <h1 style="font-size: 2.2rem; color: var(--secondary); display: inline-flex; align-items: center; gap: 12px;">
+            <i class="fa-solid fa-ticket" style="font-size: 2rem; color: var(--primary); margin: 0;"></i> My Booked Tickets
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 4px;">Review your upcoming itineraries, tracking references, and trip validations</p>
+    </section>
+
+    <!-- Main Content Dynamic Tickets Stack Loop -->
+    <main class="tickets-container-stack">
+        {% if bookings %}
+            {% for booking in bookings %}
+            <article class="ticket-wrapper ticket-card-item">
+                <!-- Header Segment inside Card -->
+                <header class="ticket-header" style="padding: 16px 32px; background: linear-gradient(135deg, var(--secondary), #2563eb);">
+                    <div class="operator-meta">
+                        <h2>{{ booking.transport.name }}</h2>
+                        <p style="font-size: 0.85rem; opacity: 0.85;"><i class="fa-regular fa-calendar-check"></i> Booked: {{ booking.booking_date|date:"d M Y H:i" }}</p>
+                    </div>
+                    <div class="badge-group">
+                        <span class="badge badge-pnr">ID: {{ booking.booking_id }}</span>
+                        {% if booking.status == "Confirmed" %}
+                            <span class="badge status-badge-confirmed" style="background: var(--success); color: white;">Confirmed</span>
+                        {% else %}
+                            <span class="badge status-badge-cancelled" style="background: #EF4444; color: white;">Cancelled</span>
+                        {% endif %}
+                    </div>
+                </header>
+
+                <!-- Connection Journey Details Line Layout Mapping -->
+                <section class="journey-layout" style="padding: 24px 32px;">
+                    <div class="route-timeline">
+                        <div class="station-node source">
+                            <h3 style="font-size: 1.6rem;">{{ booking.transport.source }}</h3>
+                            <div class="time" style="font-size: 1rem;"><i class="fa-regular fa-clock"></i> {{ booking.transport.departure_time }}</div>
+                        </div>
+                        
+                        <div class="path-vector">
+                            <div class="path-line" style="margin: 6px 0;"></div>
+                            <div class="transport-icon-wrap" style="margin-top: -18px;">
+                                {% if booking.transport.transport_type == "Train" %}
+                                    <i class="fa-solid fa-train" style="font-size: 1.1rem;"></i>
+                                {% elif booking.transport.transport_type == "Bus" %}
+                                    <i class="fa-solid fa-bus" style="font-size: 1.1rem;"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-plane" style="font-size: 1.1rem;"></i>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="station-node destination">
+                            <h3 style="font-size: 1.6rem;">{{ booking.transport.destination }}</h3>
+                            <div class="time" style="font-size: 1rem;"><i class="fa-regular fa-clock"></i> {{ booking.transport.arrival_time }}</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Core Pricing Metadata & Interactive Action Buttons Split Section -->
+                <footer class="qr-gate-segment" style="padding: 24px 32px; background: #FCFDFE;">
+                    <div class="gate-instructions">
+                        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                            <div>
+                                <h4 style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">Class</h4>
+                                <p style="font-weight: 700; color: var(--text-main); font-size: 1rem;"><i class="fa-solid fa-chair" style="color: var(--primary); font-size: 0.9rem;"></i> {{ booking.transport.travel_class }}</p>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">Total Fare</h4>
+                                <p style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">₹{{ booking.total_amount }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-action-buttons-group">
+                        {% if booking.status == "Confirmed" %}
+                            <a href="{% url 'cancel_ticket' booking.id %}" class="btn-link-wrap">
+                                <button class="btn-action btn-secondary-action cancel-action-btn" type="button">
+                                    <i class="fa-solid fa-ban"></i> Cancel Ticket
+                                </button>
+                            </a>
+                        {% else %}
+                            <button class="btn-action btn-secondary-action text-cancelled" type="button" disabled style="opacity: 0.6; cursor: not-allowed; color: #EF4444; border-color: #FCA5A5; background: #FEF2F2;">
+                                <i class="fa-solid fa-circle-xmark"></i> Cancelled
+                            </button>
+                        {% endif %}
+
+                        <a href="{% url 'ticket_confirmation' booking.transport.id %}" class="btn-link-wrap">
+                            <button class="btn-action btn-primary-action view-action-btn" type="button">
+                                <i class="fa-solid fa-eye"></i> View Ticket
+                            </button>
+                        </a>
+                    </div>
+                </footer>
+            </article>
+            {% endfor %}
+        {% else %}
+            <!-- Styled Fallback Interface Context Block for Empty State -->
+            <div class="ticket-wrapper" style="text-align: center; padding: 48px 32px; background: var(--card-bg);">
+                <i class="fa-solid fa-ticket" style="font-size: 3.5rem; color: var(--text-muted); opacity: 0.4; margin-bottom: 16px;"></i>
+                <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px;">No Tickets Found</h2>
+                <p style="color: var(--text-muted); font-size: 1rem; max-width: 420px; margin: 0 auto 24px;">You don't have any current active itineraries or historical transit records attached to this profile.</p>
+                <a href="{% url 'dashboard' %}" style="text-decoration: none; display: inline-block;">
+                    <button class="btn-action btn-primary-action" type="button" style="padding: 12px 28px;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Book Your First Ticket
+                    </button>
+                </a>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- Master Verify System Shared Corporate Branding Footer Block -->
+    <footer style="margin-top: 40px;">
+        <p>Powered by <strong>TravelEase</strong></p>
+        <p class="footer-tagline">Safe • Fast • Reliable &copy; 2026 TravelEase</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

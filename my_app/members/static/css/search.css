@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+.container h1{
+    margin-bottom:30px;
+    color:#0B63F6;
+    text-align:center;
+    font-size:40px;
+}
+
+.ticket-card{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    margin-bottom:25px;
+
+    padding:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.ticket-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.image{
+
+    width:220px;
+
+    height:150px;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+    flex-shrink:0;
+
+}
+
+.image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.details{
+
+    flex:1;
+
+    margin-left:30px;
+
+}
+
+.details h2{
+
+    color:#0B63F6;
+
+    margin-bottom:8px;
+
+}
+
+.details p{
+
+    margin:10px 0;
+
+    color:#555;
+
+    font-size:16px;
+
+}
+
+.details strong{
+
+    color:#222;
+
+}
+
+.price{
+
+    width:220px;
+
+    text-align:center;
+
+}
+
+.price h2{
+
+    color:#0B63F6;
+
+    font-size:35px;
+
+}
+
+.price p{
+
+    margin:15px 0;
+
+    color:#444;
+
+}
+
+.price button{
+
+    width:180px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#0B63F6;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.price button:hover{
+
+    background:#084DBA;
+
+}
+
+.no-data{
+
+    background:#fff;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+@media(max-width:1000px){
+
+.ticket-card{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.image{
+
+width:100%;
+
+height:220px;
+
+margin-bottom:20px;
+
+}
+
+.details{
+
+margin:20px 0;
+
+}
+
+.price{
+
+width:100%;
+
+}
+
+.price button{
+
+width:100%;
+
+}
+
+}

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   1. CORE ALIGNMENTS & LAYOUT EXTENSION
+   ========================================================================== */
+body {
+    background-color: var(--background);
+    color: var(--text-main);
+    padding: 24px 16px;
+}
+
+.tickets-container-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Container Element Transitions */
+.ticket-card-item {
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   2. CONTEXTUAL BADGES & ADAPTIVE HIGHLIGHTS
+   ========================================================================== */
+.status-badge-confirmed {
+    background-color: var(--success);
+    color: #FFFFFF;
+}
+
+.status-badge-cancelled {
+    background-color: #EF4444;
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   3. ACTION REGION & BUTTON CONTROL SETS
+   ========================================================================== */
+.ticket-action-buttons-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ticket-action-buttons-group .btn-link-wrap {
+    text-decoration: none;
+}
+
+.ticket-action-buttons-group .btn-action {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    border-radius: var(--radius-md);
+    height: 44px; /* Strictly pairs element alignment heights across types */
+}
+
+/* Contextual Color Overrides for Cancellation Triggers */
+.ticket-action-buttons-group .cancel-action-btn {
+    color: #DC2626;
+    border: 1px solid #FCA5A5;
+    background-color: var(--card-bg);
+}
+
+.ticket-action-buttons-group .cancel-action-btn:hover {
+    background-color: #FEF2F2;
+    border-color: #EF4444;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE BREAKPOINT MATRICES
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Safely drop design vectors and cutouts on medium to narrow screens */
+    .ticket-card-item .journey-layout::before,
+    .ticket-card-item .journey-layout::after {
+        display: none;
+    }
+
+    .ticket-card-item .qr-gate-segment {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .ticket-card-item .gate-instructions div {
+        justify-content: center;
+    }
+
+    /* Stack buttons into block lists sequentially on mobile layouts */
+    .ticket-action-buttons-group {
+        flex-direction: column-reverse;
+        width: 100%;
+    }
+
+    .ticket-action-buttons-group .btn-link-wrap,
+    .ticket-action-buttons-group .btn-action {
+        width: 100%;
+    }
+}

@@ -1,0 +1,328 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Select Seats</title>
+
+
+
+<link rel="stylesheet" href="{% static 'css/seat.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<i class="fa-solid fa-plane-departure"></i>
+
+TravelEase
+
+</div>
+
+<a href="{% url 'dashboard' %}">
+
+<button type="button">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Dashboard
+
+</button>
+
+</a>
+
+</nav>
+
+<div class="container">
+
+<!-- LEFT PANEL -->
+
+<div class="left-card">
+
+{% if transport.image %}
+<img src="{{ transport.image.url }}">
+{% else %}
+<img src="{% static 'images/default_transport.jpg' %}">
+{% endif %}
+
+<h2>{{ transport.name }}</h2>
+
+<p>
+
+<strong>{{ transport.source }}</strong>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+<strong>{{ transport.destination }}</strong>
+
+</p>
+
+<hr>
+
+<p>
+
+<i class="fa-regular fa-clock"></i>
+
+Departure :
+
+{{ transport.departure_time }}
+
+</p>
+
+<p>
+
+<i class="fa-regular fa-clock"></i>
+
+Arrival :
+
+{{ transport.arrival_time }}
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-chair"></i>
+
+Class :
+
+{{ transport.travel_class }}
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+Price :
+
+<strong>₹{{ transport.price }}</strong>
+
+</p>
+
+<hr>
+
+<div class="legend">
+
+<div>
+
+<span class="available-box"></span>
+
+Available
+
+</div>
+
+<div>
+
+<span class="selected-box"></span>
+
+Selected
+
+</div>
+
+<div>
+
+<span class="booked-box"></span>
+
+Booked
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="right-card">
+
+<h2>
+
+Choose Your Seats
+
+</h2>
+
+<form
+method="POST"
+action="{% url 'passenger_details' transport.id %}">
+
+{% csrf_token %}
+
+{% if transport.transport_type == "Bus" %}
+
+<div class="driver">
+
+<i class="fa-solid fa-steering-wheel"></i>
+
+Driver
+
+</div>
+
+<div class="seat-layout bus-layout">
+
+{% elif transport.transport_type == "Flight" %}
+
+<div class="driver">
+
+<i class="fa-solid fa-plane"></i>
+
+Cockpit
+
+</div>
+
+<div class="seat-layout flight-layout">
+
+{% else %}
+
+<div class="driver">
+
+<i class="fa-solid fa-train"></i>
+
+Engine
+
+</div>
+
+<div class="seat-layout train-layout">
+
+{% endif %}
+
+{% for seat in seats %}
+
+<label class="seat-item">
+
+<input
+type="checkbox"
+name="seats"
+value="{{ seat.id }}"
+{% if seat.is_booked %}disabled{% endif %}>
+
+<span class="seat {% if seat.is_booked %}booked{% endif %}">
+
+{{ seat.seat_number }}
+
+</span>
+
+</label>
+
+{% endfor %}
+
+</div>
+
+<div class="summary">
+
+<div>
+
+<h3>
+
+Selected Seats
+
+</h3>
+
+<h2 id="seat-count">
+
+0
+
+</h2>
+
+</div>
+
+<div>
+
+<h3>
+
+Total Amount
+
+</h3>
+
+<h2>
+
+₹<span id="total-price">
+
+0
+
+</span>
+
+</h2>
+
+</div>
+
+<button type="submit">
+
+Continue
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const seats=document.querySelectorAll(
+'input[name="seats"]'
+);
+
+const seatCount=document.getElementById(
+'seat-count'
+);
+
+const total=document.getElementById(
+'total-price'
+);
+
+const price=parseFloat(
+"{{ transport.price }}"
+);
+
+function updateSummary(){
+
+let selected=0;
+
+seats.forEach(function(seat){
+
+if(seat.checked){
+
+selected++;
+
+}
+
+});
+
+seatCount.innerHTML=selected;
+
+total.innerHTML=(selected*price).toFixed(2);
+
+}
+
+seats.forEach(function(seat){
+
+seat.addEventListener(
+'change',
+updateSummary
+);
+
+});
+
+updateSummary();
+
+</script>
+
+</body>
+
+</html>

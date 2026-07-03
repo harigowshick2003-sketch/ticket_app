@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Login & Signup</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- Sign Up Form -->
+    <div class="form-container sign-up-container">
+        <form action="{% url 'register' %}" method="POST">
+            {% csrf_token %}
+
+            <h1>Create Account</h1>
+
+            <div class="social-container">
+                <a href="#" class="social"><i class="fab fa-google"></i></a>
+                <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social"><i class="fab fa-github"></i></a>
+            </div>
+
+            <span>or use your email for registration</span>
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password1" placeholder="Password" required>
+            <input type="password" name="password2" placeholder="Confirm Password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <!-- Sign In Form -->
+    <div class="form-container sign-in-container">
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+
+            <h1>Sign In</h1>
+
+            <div class="social-container">
+                <a href="#" class="social"><i class="fab fa-google"></i></a>
+                <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social"><i class="fab fa-github"></i></a>
+            </div>
+
+            <span>or use your account</span>
+
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <a href="#">Forgot your password?</a>
+
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+
+    <!-- Overlay Container -->
+    <div class="overlay-container">
+
+        <div class="overlay">
+
+            <!-- Left Overlay -->
+            <div class="overlay-panel overlay-left">
+                <h1>Welcome Back!</h1>
+                <p>
+                    To stay connected with us please login with your personal info
+                </p>
+
+                <button class="ghost" id="signIn">
+                    Sign In
+                </button>
+            </div>
+
+            <!-- Right Overlay -->
+            <div class="overlay-panel overlay-right">
+                <h1>Hello, Friend!</h1>
+
+                <p>
+                    Enter your personal details and start your journey with us
+                </p>
+
+                <button class="ghost" id="signUp">
+                    Sign Up
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Django Messages -->
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- JS -->
+<script src="{% static 'js/login.js' %}"></script>
+
+</body>
+</html>

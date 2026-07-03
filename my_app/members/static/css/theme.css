@@ -1,0 +1,77 @@
+:root{
+
+/* Primary Theme */
+
+--primary:#FF4B5C;
+--primary-dark:#E63E4F;
+--primary-light:#FFE8EB;
+
+/* Background */
+
+--background:#F7F8FC;
+
+/* Text */
+
+--text:#222222;
+--text-light:#666666;
+
+/* Cards */
+
+--white:#FFFFFF;
+
+/* Status */
+
+--success:#22C55E;
+--danger:#EF4444;
+
+/* Border */
+
+--border:#E5E7EB;
+
+/* Shadow */
+
+--shadow:0 10px 30px rgba(255,75,92,.15);
+
+}
+
+/* Buttons */
+
+button{
+
+background:var(--primary);
+
+color:white;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:var(--primary-dark);
+
+}
+
+/* Links */
+
+a{
+
+color:var(--primary);
+
+text-decoration:none;
+
+}
+
+/* Inputs */
+
+input:focus,
+select:focus,
+textarea:focus{
+
+border:2px solid var(--primary);
+
+outline:none;
+
+box-shadow:0 0 8px rgba(255,75,92,.25);
+
+}

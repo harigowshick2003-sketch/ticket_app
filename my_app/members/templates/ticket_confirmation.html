@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed — TravelEase</title>
+    <link rel="stylesheet" href="{% static 'css/ticket.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Success Banner -->
+    <section class="success-banner">
+        <i class="fa-solid fa-circle-check"></i>
+        <h1>Booking Confirmed</h1>
+        <p>Your booking has been confirmed successfully. Have a safe journey.</p>
+    </section>
+
+    <!-- Main Ticket Container -->
+    <main class="ticket-wrapper">
+        
+        <!-- Ticket Header -->
+        <header class="ticket-header">
+            <div class="operator-meta">
+                <h2>{{ transport.name }}</h2>
+                <p>Operated by {{ transport.operator }}</p>
+            </div>
+            <div class="badge-group">
+                <span class="badge badge-pnr">Booking ID: {{ booking.booking_id }}</span>
+                <span class="badge badge-type">
+                    {% if transport.transport_type == "Train" %} 🚆 Train
+                    {% elif transport.transport_type == "Bus" %} 🚌 Bus
+                    {% else %} ✈ Flight {% endif %}
+                </span>
+            </div>
+        </header>
+
+        <!-- Journey Card -->
+        <section class="journey-layout">
+            <div class="route-timeline">
+                <div class="station-node source">
+                    <h3>{{ transport.source }}</h3>
+                    <div class="time">{{ transport.departure_time }}</div>
+                </div>
+                
+                <div class="path-vector">
+                    <span class="travel-date-badge">
+                        <i class="fa-regular fa-calendar-days"></i> {{ transport.travel_date }}
+                    </span>
+                    <div class="path-line"></div>
+                    <div class="transport-icon-wrap">
+                        {% if transport.transport_type == "Train" %}
+                            <i class="fa-solid fa-train"></i>
+                        {% elif transport.transport_type == "Bus" %}
+                            <i class="fa-solid fa-bus"></i>
+                        {% else %}
+                            <i class="fa-solid fa-plane"></i>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="station-node destination">
+                    <h3>{{ transport.destination }}</h3>
+                    <div class="time">{{ transport.arrival_time }}</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passenger & Payment Details Grid -->
+        <section class="info-segment passenger-details">
+            <div class="info-block">
+                <h4>Passenger Name</h4>
+                <p>{{ passenger.name }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Phone</h4>
+                <p>{{ passenger.phone }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Email</h4>
+                <p>{{ passenger.email }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Age / Gender</h4>
+                <p>{{ passenger.age }} / {{ passenger.gender }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Travel Class</h4>
+                <p>{{ transport.travel_class }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Payment Method</h4>
+                <p>{{ payment.payment_method }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Payment Status</h4>
+                <p class="status-paid">
+                    <i class="fa-solid fa-circle-check"></i> {{ payment.payment_status }}
+                </p>
+            </div>
+            <div class="info-block">
+                <h4>Total Paid</h4>
+                <p class="total-amount">₹{{ payment.amount }}</p>
+            </div>
+        </section>
+
+        <!-- Travel Information Logistics Grid -->
+        <section class="info-segment travel-information">
+            <div class="info-block">
+                <h4>Boarding Point</h4>
+                <p class="point-text">{{ transport.boarding_point }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Dropping Point</h4>
+                <p class="point-text">{{ transport.dropping_point }}</p>
+            </div>
+            <div class="info-block">
+                <h4>Distance</h4>
+                <p>{{ transport.distance }} KM</p>
+            </div>
+            <div class="info-block">
+                <h4>Duration</h4>
+                <p>{{ transport.duration }}</p>
+            </div>
+        </section>
+
+        <!-- Addons: Seats & Amenities Section -->
+        <section class="addons-segment">
+            <div class="addon-box seats-section">
+                <h3>Booked Seats</h3>
+                <div class="seat-pills">
+                    {% for seat in seats %}
+                        <span class="seat-pill"><i class="fa-solid fa-chair"></i> {{ seat.seat_number }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="addon-box amenities-section">
+                <h3>Onboard Amenities</h3>
+                <div class="amenity-pills">
+                    {% if transport.ac %}
+                        <span class="amenity-pill"><i class="fa-solid fa-snowflake"></i> AC</span>
+                    {% endif %}
+                    {% if transport.wifi %}
+                        <span class="amenity-pill"><i class="fa-solid fa-wifi"></i> WiFi</span>
+                    {% endif %}
+                    {% if transport.charging_port %}
+                        <span class="amenity-pill"><i class="fa-solid fa-plug"></i> Charging Port</span>
+                    {% endif %}
+                    {% if transport.meals %}
+                        <span class="amenity-pill"><i class="fa-solid fa-utensils"></i> Meals</span>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Verification Section -->
+        <section class="qr-gate-segment">
+            <div class="gate-instructions">
+                <h3>Boarding Instructions</h3>
+                <ul>
+                    <li>Present this QR code during boarding.</li>
+                    <li>Carry a valid Government ID.</li>
+                </ul>
+            </div>
+            <div class="qr-code-holder">
+                {% if booking.qr_code %}
+                <div class="qr-card">
+                    <img src="{{ booking.qr_code.url }}" alt="E-Ticket QR Verification Token" width="160" height="160">
+                </div>
+                {% else %}
+                <p class="qr-error-msg"><i class="fa-solid fa-triangle-exclamation"></i> QR Code not available.</p>
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Support Section Strip -->
+    <section class="support-strip">
+        <div class="support-info">
+            <h3>Need Help?</h3>
+            <p>Our customer support team is available 24×7 to assist you.</p>
+        </div>
+        <div class="support-links">
+            <a href="mailto:support@travelease.com"><i class="fa-solid fa-envelope"></i> support@travelease.com</a>
+            <a href="tel:+919876543210"><i class="fa-solid fa-phone-volume"></i> +91 98765 43210</a>
+        </div>
+    </section>
+
+    <!-- Action Buttons Control Layout -->
+    <div class="action-grid">
+        <a href="{% url 'dashboard' %}">
+            <button class="btn-action btn-secondary-action" type="button">
+                <i class="fa-solid fa-house"></i> Home
+            </button>
+        </a>
+
+        <a href="{% url 'my_tickets' %}">
+            <button class="btn-action btn-secondary-action" type="button">
+                <i class="fa-solid fa-ticket"></i> My Tickets
+            </button>
+        </a>
+
+        <button class="btn-action btn-secondary-action" type="button" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print E-Ticket
+        </button>
+
+        {% if booking.id %}
+        <a href="{% url 'download_ticket_pdf' booking.id %}">   
+            <button class="btn-action btn-primary-action" type="button">
+                <i class="fa-solid fa-download"></i> Download E-Ticket
+            </button>
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- Footer Block -->
+    <footer>
+        <p>Powered by <strong>TravelEase</strong></p>
+        <p class="footer-tagline">Safe • Fast • Reliable &copy; 2026 TravelEase</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
